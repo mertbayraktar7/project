@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Assignment Tasks</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f2f5; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        .back-nav { width: 100%; max-width: 800px; margin-bottom: 15px; }
+        .back-btn { text-decoration: none; color: #0d6efd; font-weight: bold; }
+        
+        .card { background: white; width: 100%; max-width: 850px; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        h2 { color: #1a73e8; border-bottom: 2px solid #e8f0fe; padding-bottom: 10px; margin-top: 0; text-align: center; margin-bottom: 30px; }
+        
+        .task-row { 
+            display: flex; 
+            align-items: center; 
+            padding: 12px 0; 
+            border-bottom: 1px solid #f0f0f0;
+            gap: 15px;
+        }
+        .task-label { flex: 1.5; font-weight: 600; color: #495057; font-size: 14px; }
+        .input-area { flex: 2; }
+        .button-area { flex: 1; text-align: right; }
+        
+        input { width: 100%; padding: 8px 12px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        button { 
+            width: 100%;
+            padding: 9px; 
+            border: none; 
+            border-radius: 6px; 
+            background-color: #1a73e8; 
+            color: white; 
+            cursor: pointer; 
+            font-size: 13px; 
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        button:hover { background-color: #1557b0; }
+        .btn-green { background-color: #34a853; }
+        .btn-green:hover { background-color: #2d8a45; }
+
+        #result-display { 
+            margin-top: 30px; 
+            padding: 20px; 
+            background-color: #202124; 
+            color: #34a853; 
+            border-radius: 8px; 
+            font-family: 'Courier New', monospace; 
+            font-size: 16px; 
+            border-left: 5px solid #34a853;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="back-nav">
+    <a href="index.html" class="back-btn">← Back to Home Page</a>
+</div>
+
+<div class="card">
+    <h2>JavaScript Task Panel</h2>
+
+    <div class="task-row">
+        <div class="task-label"> Reverse String</div>
+        <div class="input-area"><input type="text" id="in1" placeholder="Enter text..."></div>
+        <div class="button-area"><button onclick="doTask(1)">Reverse</button></div>
+    </div>
+
+    <div class="task-row">
+        <div class="task-label"> Extract 3rd & 4th</div>
+        <div class="input-area"><input type="text" id="in2" placeholder="Enter text..."></div>
+        <div class="button-area"><button onclick="doTask(2)">Extract</button></div>
+    </div>
+
+    <div class="task-row">
+        <div class="task-label"> Longest Word</div>
+        <div class="input-area"><input type="text" id="in3" placeholder="Enter a sentence..."></div>
+        <div class="button-area"><button onclick="doTask(3)">Find</button></div>
+    </div>
+
+    <div class="task-row">
+        <div class="task-label"> Case Convert</div>
+        <div class="input-area"><input type="text" id="in4" placeholder="Enter text..."></div>
+        <div class="button-area" style="display:flex; gap:5px;">
+            <button onclick="doTask(4)">Lower</button>
+            <button onclick="doTask(5)">Upper</button>
+        </div>
+    </div>
+
+    <div class="task-row">
+        <div class="task-label"> Words & Symbols</div>
+        <div class="input-area"><input type="text" id="in6" placeholder="Enter text..."></div>
+        <div class="button-area"><button onclick="doTask(6)">Count</button></div>
+    </div>
+
+    <div class="task-row">
+        <div class="task-label"> Array Tasks</div>
+        <div class="input-area" style="color:#888; font-size:12px;">Demo Array: [10, 20, 30, 40, 50]</div>
+        <div class="button-area"><button class="btn-green" onclick="doTask(7)">Run Array Demo</button></div>
+    </div>
+
+    <div class="task-row">
+        <div class="task-label"> Math Ops</div>
+        <div class="input-area" style="display:flex; gap:5px;">
+            <input type="number" id="n1" placeholder="Num 1">
+            <input type="number" id="n2" placeholder="Num 2">
+        </div>
+        <div class="button-area"><button onclick="doTask(13)">Calculate</button></div>
+    </div>
+
+    <div class="task-row">
+        <div class="task-label"> Even or Odd</div>
+        <div class="input-area"><input type="number" id="n3" placeholder="Enter number..."></div>
+        <div class="button-area"><button onclick="doTask(17)">Check</button></div>
+    </div>
+
+    <div class="task-row">
+        <div class="task-label"> Data & Object</div>
+        <div class="input-area" style="display:flex; gap:5px;">
+            <input type="text" id="f1" placeholder="Name">
+            <input type="text" id="f2" placeholder="Job">
+        </div>
+        <div class="button-area" style="display:flex; gap:5px;">
+            <button onclick="doTask(18)">Show</button>
+            <button onclick="doTask(20)">Object</button>
+        </div>
+    </div>
+
+    <div id="result-display">> Output will appear here...</div>
+</div>
+
+<script>
+    function doTask(id) {
+        const out = document.getElementById('result-display');
+        
+        if(id === 1) out.innerText = "> " + document.getElementById('in1').value.split('').reverse().join('');
+        if(id === 2) {
+            let val = document.getElementById('in2').value;
+            out.innerText = "> 3rd: " + (val[2] || '?') + " | 4th: " + (val[3] || '?');
+        }
+        if(id === 3) {
+            let words = document.getElementById('in3').value.split(' ');
+            out.innerText = "> Longest: " + words.reduce((a, b) => a.length >= b.length ? a : b);
+        }
+        if(id === 4) out.innerText = "> " + document.getElementById('in4').value.toLowerCase();
+        if(id === 5) out.innerText = "> " + document.getElementById('in4').value.toUpperCase();
+        if(id === 6) {
+            let val = document.getElementById('in6').value;
+            let w = val.trim() === "" ? 0 : val.trim().split(/\s+/).length;
+            let s = (val.match(/[^a-zA-Z0-9\s]/g) || []).length;
+            out.innerText = "> Words: " + w + " | Symbols: " + s;
+        }
+        if(id === 7) {
+            let arr = [10, 20, 30, 40, 50];
+            alert("Last element: " + arr[arr.length-1]);
+            let m = arr.map(x => x * 2);
+            arr.splice(0,1);
+            out.innerText = "> 3rd after splice: " + arr[2] + " | Map result: " + m;
+        }
+        if(id === 13) {
+            let a = parseFloat(document.getElementById('n1').value);
+            let b = parseFloat(document.getElementById('n2').value);
+            let op = prompt("+, -, *, /");
+            let res = (op=='+') ? a+b : (op=='*') ? a*b : (op=='/') ? a/b : a-b;
+            out.innerText = "> Result: " + res;
+        }
+        if(id === 17) {
+            let n = parseInt(document.getElementById('n3').value);
+            out.innerText = "> " + (n % 2 === 0 ? "Even" : "Odd");
+        }
+        if(id === 18 || id === 20) {
+            let v1 = document.getElementById('f1').value;
+            let v2 = document.getElementById('f2').value;
+            if(id === 18) out.innerText = "> Name: " + v1 + " | Job: " + v2;
+            else out.innerText = "> Object: " + JSON.stringify({name: v1, job: v2});
+        }
+    }
+</script>
+</body>
+</html>
